@@ -87,6 +87,17 @@ con la misma API. **El usuario elige tier; la innovación está disponible para 
 prometer "Tier Hologram gratis ilimitado". Probable política: 1 holograma gratis al
 mes, recapturas con cuota / pago.
 
+## A4.2. Restricción dura: solo Anthropic como proveedor de IA
+El supervisor no puede contratar otras APIs de IA. Anthropic es el único proveedor permitido.
+
+- ✅ Permitido: cualquier modelo de la familia Claude (Haiku, Sonnet, Opus) vía Anthropic API.
+- ❌ Prohibido: OpenAI, Google Gemini, mocks que sustituyan llamadas reales en producción,
+  cualquier otro proveedor SaaS de LLM.
+- **Estrategia de coste en dev**: usar Claude Haiku para iteración (≈12× más barato que Sonnet).
+  Subir a Sonnet solo para el beta y producción. Sigue siendo 100% Anthropic.
+- ML local (MediaPipe, YOLO, SMPL, Gaussian Splatting) NO cuenta como "API externa" — corre en
+  nuestro backend, no es un proveedor.
+
 ## A5. Consecuencias de prioridad
 - Week 4 ya no es solo "try-on" sino "try-on en `core-3d` con OrbitControls + pose seated + WebXR-ready".
 - Week 7 SDK debe incluir Web Component + bundle WebXR.
