@@ -64,6 +64,29 @@ idealmente un "holograma de tu cuerpo" capturable desde el móvil o cualquier di
 **Acción**: investigar opción 4 (Gaussian Splatting) con prioridad — es la que más cumple "holograma futurista 360°".
 Crear spike técnico antes de Week 5 con un PoC móvil → server → render web.
 
+### A4.1. Restricción dura: asequible para cualquier persona
+El supervisor exige que la captura sea **gratis o casi gratis para el usuario final** y que funcione en
+**cualquier móvil**, no solo gama alta. Esto reordena las vías:
+
+- ❌ **LiDAR (ObjectCapture)** — descartado como requisito. Solo iPhone Pro / iPad Pro = no asequible. Puede quedar como "tier premium" opcional si el usuario lo tiene, pero NUNCA como camino obligatorio.
+- ❌ **WebXR Depth** — requiere Quest/Vision Pro. Mismo razonamiento: opcional, no obligatorio.
+- ✅ **Gaussian Splatting desde video de móvil estándar** — el usuario solo necesita grabar un video girando alrededor de sí mismo (selfie stick, espejo, o un amigo). Funciona en cualquier teléfono con cámara desde ~2018. Toda la compute pesada vive en nuestro servidor → coste lo absorbemos nosotros, no el usuario. **Esta es la apuesta principal.**
+- ✅ **MediaPipe + SMPL** — sigue siendo el tier rápido / fallback para usuarios que no quieren grabar video o tienen mala conexión. Una sola foto, <5s. No es "holograma" pero sí avatar 3D usable.
+- ⚠️ **Photogrammetry clásica** — más lenta y menos espectacular que 3DGS. Solo si 3DGS no escala económicamente.
+
+**Estrategia de tiers (define la UX de onboarding del Week 2)**:
+1. **Tier Quick** (default, todos): foto única → MediaPipe+SMPL → avatar 3D paramétrico en segundos.
+2. **Tier Hologram** (opt-in, todos): video 15-30s girando → server-side 3DGS → "holograma" navegable 360°. Tiempo de procesamiento ~2-5 min.
+3. **Tier Pro** (opcional, si dispositivo soporta): LiDAR ObjectCapture en el propio teléfono. No bloqueamos a nadie por no tenerlo.
+
+Los tres tiers producen un `AvatarAsset` con `type` distinto y el `AvatarViewer` los renderiza
+con la misma API. **El usuario elige tier; la innovación está disponible para todos.**
+
+**Coste a vigilar**: 3DGS server-side requiere GPU. Necesario benchmark de coste-por-captura
+(estimado inicial: 0.10-0.50 € por captura con GPU spot en Modal/RunPod) antes de
+prometer "Tier Hologram gratis ilimitado". Probable política: 1 holograma gratis al
+mes, recapturas con cuota / pago.
+
 ## A5. Consecuencias de prioridad
 - Week 4 ya no es solo "try-on" sino "try-on en `core-3d` con OrbitControls + pose seated + WebXR-ready".
 - Week 7 SDK debe incluir Web Component + bundle WebXR.
