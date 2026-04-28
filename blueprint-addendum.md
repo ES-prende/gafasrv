@@ -42,7 +42,29 @@ packages/
   sdk/
 ```
 
-## A4. Consecuencias de prioridad
+## A4. Pendiente de investigación — Captura holográfica del cuerpo
+**Estado**: research, no implementación todavía. Decisión bloqueada hasta tener evidencia técnica.
+
+**Objetivo del supervisor**: que el escaneo corporal se sienta innovador, sorprendente y futurista —
+idealmente un "holograma de tu cuerpo" capturable desde el móvil o cualquier dispositivo.
+
+**Vías técnicas a evaluar antes de Week 2 final / Week 5**:
+1. **LiDAR de iPhone Pro / iPad Pro** (`ARKit` + `RoomPlan` / `ObjectCapture`) — mesh denso real con depth, no solo siluetas. iOS-only.
+2. **ARCore Depth API** (Android) — depth estimation en móviles sin LiDAR. Calidad inferior a LiDAR pero amplia compatibilidad.
+3. **Photogrammetry multi-foto** (Apple Object Capture, Reality Composer; o `nerfstudio` / `instant-ngp` server-side) — usuario gira alrededor con video, server reconstruye mesh/NeRF.
+4. **Gaussian Splatting** (3DGS) — captura tipo "holograma" navegable 360°, encaja perfecto con el requisito A1. Reconstrucción server-side desde video del móvil. Estado del arte 2025.
+5. **MediaPipe + SMPL** (plan actual del blueprint) — rápido (<5s) pero produce avatar paramétrico estilizado, NO holograma fotorealista.
+6. **WebXR Depth Sensing API** — depth desde Quest/Vision Pro nativamente.
+
+**Compromiso arquitectónico** (independiente de qué vía gane):
+- El pipeline de captura debe estar **detrás de una interfaz `BodyCaptureProvider`** en `core-3d`, con implementaciones intercambiables: `MediapipeSmplProvider`, `LidarObjectCaptureProvider`, `GaussianSplattingProvider`, etc.
+- Esto permite empezar Week 2 con MediaPipe+SMPL (rápido, gratis, multiplataforma) y **swap-in** de Gaussian Splatting o LiDAR cuando estén validados, sin reescribir el resto del producto.
+- El formato de salida del avatar debe abstraerse: `AvatarAsset = { type: 'smpl' | 'mesh-glb' | 'gaussian-splat' | 'nerf', url, metadata }`. El `AvatarViewer` decide cómo renderizar según `type`.
+
+**Acción**: investigar opción 4 (Gaussian Splatting) con prioridad — es la que más cumple "holograma futurista 360°".
+Crear spike técnico antes de Week 5 con un PoC móvil → server → render web.
+
+## A5. Consecuencias de prioridad
 - Week 4 ya no es solo "try-on" sino "try-on en `core-3d` con OrbitControls + pose seated + WebXR-ready".
 - Week 7 SDK debe incluir Web Component + bundle WebXR.
 - No introducir features que rompan el desacoplamiento (ej. importar Clerk dentro de `core-3d`).
