@@ -1,0 +1,43 @@
+# deps
+node_modules/
+.pnpm-store/
+
+# build
+.next/
+dist/
+build/
+out/
+*.tsbuildinfo
+
+# turbo
+.turbo/
+
+# env
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# editor / OS
+.DS_Store
+.vscode/
+.idea/
+*.log
+
+# coverage / tests
+coverage/
+playwright-report/
+test-results/
+
+# misc
+*.pem
+.vercel

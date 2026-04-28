@@ -1,0 +1,18 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-black: #000000;
+  --color-white: #ffffff;
+  --color-charcoal: #36454f;
+  --color-cream: #f5f1e8;
+  --color-gray-medium: #bdbdbd;
+  --color-teal: #005662;
+}
+
+html,
+body {
+  background-color: var(--color-cream);
+  color: var(--color-charcoal);
+}
